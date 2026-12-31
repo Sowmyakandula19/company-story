@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Filing Story: company intelligence from filings</title>
+<meta name="claude:search" content="A company report built from yearly filings, shown here for a made-up company: summary figures, recommended next steps, revenue and profit charts, a timeline with filing references and data quality checks. Readers can apply a suggested correction or view figures as filed.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">Filing Story</span>
+  <nav aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#actions">Recommendations</a><a href="#financials">Financials</a><a href="#timeline-section">Timeline</a><a href="#quality">Data quality</a>
+  </nav>
+</header>
+<div id="status" class="state loading" role="status">
+  <h1 id="status-title">Reading the filings…</h1>
+  <p id="status-detail">Checking each entry before showing anything.</p>
+</div>
+<noscript><p class="state">This page needs JavaScript to read the filings.</p></noscript>
+<main id="story" hidden>
+  <section id="overview" class="panel">
+    <p class="company" id="company"></p>
+    <h1 id="headline"></h1>
+    <div id="summary"></div>
+    <p class="quiet" id="note"></p>
+  </section>
+
+  <dl id="kpis" class="kpis" aria-label="Financial summary"></dl>
+
+  <section class="panel" aria-labelledby="h-info">
+    <h2 id="h-info">Company information</h2>
+    <dl id="facts"></dl>
+  </section>
+
+  <section id="actions" class="panel" aria-labelledby="h-actions">
+    <h2 id="h-actions">Recommendations</h2>
+    <p class="quiet">Next steps suggested by these filings. They are checks to make, not legal, tax or investment advice.</p>
+    <ol id="recommendations"></ol>
+  </section>
+
+  <section id="financials" class="panel" aria-labelledby="h-money">
+    <h2 id="h-money">Revenue and profit</h2>
+    <label id="toggle"><input type="checkbox" id="as-inferred"> <span id="toggle-label"></span></label>
+    <p id="readout" role="status"></p>
+    <h3>Sales (revenue)</h3>
+    <div id="revenue-chart" class="chart"></div>
+    <h3>Profit or loss</h3>
+    <div id="profit-chart" class="chart"></div>
+    <p class="quiet">Blue is money made, red is a loss, a dashed box is a year with no usable figure. A dashed outline marks a unit in question. The two charts have different scales.</p>
+    <details>
+      <summary>See the figures as a table</summary>
+      <table>
+        <thead><tr><th scope="col">Year</th><th scope="col">Sales</th><th scope="col">Profit</th><th scope="col">Margin</th></tr></thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </details>
+    <p class="quiet" id="footnote"></p>
+  </section>
+
+  <section id="loans-section" class="panel" aria-labelledby="h-loans">
+    <h2 id="h-loans">Loans</h2>
+    <p class="quiet">Based only on the filings listed. “No repayment in this file” does not prove the money is still owed.</p>
+    <ul id="loans"></ul>
+  </section>
+
+  <section id="timeline-section" class="panel" aria-labelledby="h-years">
+    <h2 id="h-years">Year by year</h2>
+    <p class="quiet">Financial years run April to March. A filing with no year is placed by its date.</p>
+    <ol id="timeline"></ol>
+  </section>
+
+  <section id="quality" class="panel" aria-labelledby="h-problems">
+    <h2 id="h-problems">Data quality</h2>
+    <p id="problem-count"></p>
+    <dl class="legend">
+      <dt><span class="chip">Seen in the filings</span></dt><dd>Visible directly in the data.</dd>
+      <dt><span class="chip inferred">Inferred</span></dt><dd>Our reading. Needs confirmation.</dd>
+      <dt><span class="chip missing">Not in this file</span></dt><dd>Absent from this list, which does not prove it was never filed.</dd>
+    </dl>
+    <ul id="problems"></ul>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

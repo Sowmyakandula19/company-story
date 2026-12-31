@@ -1,0 +1,17 @@
+{
+  "name": "company-story",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/data.test.mjs",
+    "test:browser": "node --test tests/browser.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "1.63"
+  }
+}
